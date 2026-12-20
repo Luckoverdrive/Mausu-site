@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101014" />
+    <meta name="description" content="MOUSELYT makes selected text easier to understand with translation, narration and OCR." />
+    <title>MOUSELYT — Make the screen easier to read</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #101014; color: #f6f5f8; font-synthesis: none; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: radial-gradient(ellipse at 75% -10%, #332050 0, transparent 45%), #101014; }
+      a { color: inherit; text-decoration: none; }
+      .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+      header { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #29272f; }
+      .brand { font-weight: 750; letter-spacing: .12em; }
+      nav { display: flex; gap: 24px; color: #bcb8c5; font-size: 14px; }
+      .hero { padding: 92px 0 68px; max-width: 760px; }
+      .eyebrow { color: #c3a5ff; font-size: 13px; text-transform: uppercase; letter-spacing: .16em; font-weight: 700; }
+      h1 { font-size: clamp(42px, 7vw, 72px); line-height: 1.02; letter-spacing: -.055em; margin: 18px 0; }
+      .hero p { font-size: 19px; line-height: 1.65; color: #bcb8c5; max-width: 650px; }
+      .actions { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+      .button { border: 1px solid #47424f; border-radius: 12px; padding: 13px 18px; font-weight: 650; background: #1b1920; }
+      .button.primary { background: #9a68f5; color: #100d18; border-color: #9a68f5; }
+      .demo { display: grid; grid-template-columns: 1fr 340px; gap: 16px; padding: 18px; border: 1px solid #35313d; border-radius: 22px; background: #17161b; box-shadow: 0 28px 100px #0008; }
+      .article { border-radius: 14px; background: #f1eff5; color: #292632; padding: 26px; min-height: 260px; line-height: 1.7; }
+      .article h2 { margin: 0 0 12px; font-size: 18px; }
+      .article p { margin: 0; }
+      .article mark { background: #d7c1ff; color: #201432; border-radius: 3px; }
+      .panel { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 22px; border: 1px solid #3e3947; border-radius: 16px; background: linear-gradient(145deg,#25222c,#17161b); }
+      .panel small { color: #a9a4b2; }
+      .panel strong { font-size: 17px; }
+      .panel button { font: inherit; border: 0; border-radius: 10px; padding: 12px; text-align: left; color: #eeeaf4; background: #34313b; cursor: pointer; }
+      .panel button:hover { background: #474151; }
+      .hint { color: #8e8996; font-size: 12px; line-height: 1.5; }
+      .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 54px 0 72px; }
+      .feature { border-top: 1px solid #393540; padding-top: 18px; }
+      .feature h3 { margin: 0 0 10px; font-size: 17px; }
+      .feature p { color: #aaa5b1; line-height: 1.6; margin: 0; font-size: 14px; }
+      footer { border-top: 1px solid #29272f; padding: 22px 0 36px; color: #8e8996; font-size: 13px; }
+      @media (max-width: 720px) { .hero { padding: 60px 0 40px; } .demo { grid-template-columns: 1fr; } .features { grid-template-columns: 1fr; padding-top: 40px; } nav { gap: 14px; } }
+    </style>
+  </head>
+  <body>
+    <header class="wrap"><a class="brand" href="#top">MOUSELYT</a><nav><a href="#demo">Try the demo</a></nav></header>
+    <main class="wrap" id="top">
+      <section class="hero">
+        <div class="eyebrow">A small Windows reading companion</div>
+        <h1>Make the screen easier to read.</h1>
+        <p>Select text in any Windows app to translate it, hear it read aloud in one chosen voice, or capture text from a region of the screen.</p>
+        <div class="actions"><a class="button primary" href="https://luckoverdrive.github.io/Mausu/downloads/MOUSELYT-latest-x64-setup.exe">Get the Windows installer</a><a class="button" href="#demo">Explore the demo</a></div>
+      </section>
+      <section id="demo" aria-label="Interactive product demo" class="demo">
+        <div class="article"><h2>Try selecting this text</h2><p>Good tools should fit into the way you already work. <mark>Select this sentence</mark> and use the quick actions to preview how MOUSELYT helps you read, translate, and listen.</p></div>
+        <div class="panel"><small>SELECTION PREVIEW</small><strong>“Select this sentence”</strong><button data-action="translate">Translate → Hallo!</button><button data-action="listen">Listen → ▶ Narrating in your chosen voice</button><button data-action="ocr">OCR → Capture text from screen</button><span class="hint" id="demo-hint">This page is a browser preview. The installed Windows app provides system-wide selection, audio, and OCR.</span></div>
+      </section>
+      <section class="features" aria-label="Features">
+        <article class="feature"><h3>Translate in place</h3><p>Read a quick translation beside the text you selected, with language controls and copy.</p></article>
+        <article class="feature"><h3>Listen without waiting</h3><p>Use a consistent Fish Audio voice while the next paragraph prepares in the background.</p></article>
+        <article class="feature"><h3>Keep it local</h3><p>Speech audio lasts only for the listening session. API credentials stay in Windows Credential Manager.</p></article>
+      </section>
+    </main>
+    <footer><div class="wrap">MOUSELYT · Windows 10 and 11 · x64</div></footer>
+    <script>document.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click', () => { document.querySelector('#demo-hint').textContent = button.textContent + ' — this is a preview. Install MOUSELYT to try the real Windows feature.'; }));</script>
+  </body>
+</html>
