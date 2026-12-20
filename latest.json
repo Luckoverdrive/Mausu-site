@@ -1,0 +1,11 @@
+{
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://luckoverdrive.github.io/Mausu-site/downloads/MOUSELYT-latest-x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTQjUrOFFZM3RRbi80OFZ6aCtIVW5adytPRWE4b054UVp5SUJjdVlvMmY4Y3pscUxmVzQrWlpTWEFuY2VSS3RVVmFpQWl4cFVVejFDSzVMSitKbkdPUFV4NDd3RDBIa0E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzU0NzQ4CWZpbGU6TU9VU0VMWVRfMC4xLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS4xCjNxQkZkQzI3RnBMNXI1RENDY3A2c3dVODhrTFN4WTEwVThlRlk4TW45NTdCb1M4dThQM1BIL3czZ2dQMVdRYWxRS3VBSWtwZ21HbkZQMFlSajVKY0R3PT0K"
+    }
+  },
+  "version": "0.1.1",
+  "notes": "MOUSELYT 0.1.1 for Windows 10/11 x64",
+  "pub_date": "2026-12-20T08:19:14.1435773Z"
+}
