@@ -1,11 +1,11 @@
 {
+  "pub_date": "2026-12-20T09:34:25.9913345Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://luckoverdrive.github.io/Mausu-site/downloads/MOUSELYT-latest-x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTQjUrOFFZM3RRbi80OFZ6aCtIVW5adytPRWE4b054UVp5SUJjdVlvMmY4Y3pscUxmVzQrWlpTWEFuY2VSS3RVVmFpQWl4cFVVejFDSzVMSitKbkdPUFV4NDd3RDBIa0E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzU0NzQ4CWZpbGU6TU9VU0VMWVRfMC4xLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS4xCjNxQkZkQzI3RnBMNXI1RENDY3A2c3dVODhrTFN4WTEwVThlRlk4TW45NTdCb1M4dThQM1BIL3czZ2dQMVdRYWxRS3VBSWtwZ21HbkZQMFlSajVKY0R3PT0K"
+      "url": "https://luckoverdrive.github.io/Mausu-site/downloads/Mausu-latest-x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTQjUrOFFZM3RRbjhkV3FTR2JNQmJENS9UUEtkcGFZTXF5U1VUVkFUcFJnOUUrSU16WGVjZWpJZmJPUFUrN2ZSVjhpQ3ZtU1lrKzN4RXNHS1FTRVovb0V5ZU5sbG85alE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzU5MjYwCWZpbGU6TWF1c3VfMC4yLjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4wCmRuT0k0aHNmeGlYT1lTcHprdUZidTlUN3R5TXF6VldLR1V0ZDdIUkpVdjBIcEFwOUJBL1ZCWFV5SHZORWlNZ3FFaDNEdy9nMUZtazVWRG1lZTlKN0RnPT0K"
     }
   },
-  "version": "0.1.1",
-  "notes": "MOUSELYT 0.1.1 for Windows 10/11 x64",
-  "pub_date": "2026-12-20T08:19:14.1435773Z"
+  "version": "0.2.0",
+  "notes": "Mausu 0.2.0 for Windows 10/11 x64"
 }
