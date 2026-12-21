@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d18">
+<meta name="description" content="Meet Mausu, the purple-glass cursor companion for translation, listening and screen text on Windows.">
+<link rel="icon" type="image/svg+xml" href="./mausu-cursor.svg">
+<title>Mausu Beta — A companion for your cursor</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,"Segoe UI Variable","Segoe UI",system-ui,sans-serif;background:#100d18;color:#f8f5ff;--muted:#b0a9c0;--line:rgba(220,204,255,.15);--violet:#c1a6ff;--accent:#a67aff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:#100d18}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid #d7c4ff;outline-offset:5px}
+.wrap{width:min(1200px,calc(100% - 80px));margin:auto}.nav{height:80px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:9px;font-size:24px;font-weight:700;letter-spacing:-.065em}.brand img{width:33px;height:33px}.nav-links{display:flex;align-items:center;gap:30px;color:var(--muted);font-size:14px}.nav-links a:hover{color:white}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#cbb6ff;color:#201333;border:1px solid #e4d8ff;border-radius:100px;padding:12px 22px;font-size:14px;font-weight:650;transition:background .18s,transform .18s}.cta:hover{background:#e0d2ff;transform:translateY(-2px)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 40%,#36224f 0%,#20152f 30%,transparent 64%),#100d18}
+.hero-grid{min-height:610px;display:grid;grid-template-columns: .94fr 1.06fr;align-items:center;gap:18px;padding:42px 0 70px}
+.eyebrow{font-size:12px;font-weight:650;letter-spacing:.15em;text-transform:uppercase;color:var(--violet)}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(58px,7.3vw,112px);line-height:.94;letter-spacing:-.085em;font-weight:650;margin:22px 0 24px}h1 span{color:#cbb1ff}
+.hero-copy p{font-size:clamp(17px,1.7vw,22px);line-height:1.55;color:var(--muted);max-width:480px}
+.actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:30px}.text-link{font-size:15px;color:#d6c4ff;font-weight:600}.text-link:hover{text-decoration:underline}.note{font-size:12px;color:#9e95ad;margin-top:16px}
+.art{position:relative;aspect-ratio:1;display:grid;place-items:center;isolation:isolate}
+.halo,.ring,.glass-disc{position:absolute;border-radius:50%;pointer-events:none}
+.halo{inset:9%;background:radial-gradient(circle,#8557cf55 0%,#57318c44 38%,transparent 70%);filter:blur(20px)}
+.ring{inset:12%;border:1px solid #bb9af53b;transform:rotate(-24deg) scaleY(.83);box-shadow:inset 0 1px 1px #e9d9ff44,0 1px 2px #090511}
+.ring.r2{inset:5%;opacity:.55}.ring.r3{inset:20%;opacity:.5}
+.glass-disc{inset:18%;background:linear-gradient(150deg,#e6caff1c,#8a56c813 42%,#b986ff20 70%,#21132a44);border:1px solid #e6caff30;box-shadow:inset 0 2px 3px #f7eaff35,inset 0 -12px 30px #120c2b66,0 35px 60px #09031055;transform:rotate(-20deg) scaleY(.86)}
+.hero-mark{position:relative;width:72%;height:auto;transform:rotate(-7deg);filter:drop-shadow(0 25px 24px #09041999) drop-shadow(0 0 24px #a572ff45)}
+.art{perspective:900px}.hero-mark{transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) rotate(-7deg);transition:transform .18s ease-out}
+@media(pointer:fine){body,a,button{cursor:url('./mausu-cursor.png') 8 4,auto}a,button{cursor:url('./mausu-cursor.png') 8 4,pointer}}
+.art-caption{position:absolute;bottom:5%;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#bba8db}
+.section{padding:100px 0}.section-head{max-width:720px;margin-bottom:38px}.section h2{font-size:clamp(38px,5.4vw,76px);line-height:1;letter-spacing:-.065em;font-weight:650;margin:14px 0 18px}.section-head p,.feature p{color:var(--muted);font-size:18px;line-height:1.6}
+.showcase{border-block:1px solid var(--line);background:linear-gradient(180deg,#171121,#100d18)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button{padding:10px 17px;border:1px solid var(--line);border-radius:100px;color:var(--muted);background:#21192c;cursor:pointer}.tabs button[aria-selected=true]{color:#201333;background:#d4c1ff;border-color:#d4c1ff}
+.stage{min-height:355px;border:1px solid var(--line);border-radius:30px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 65% 25%,#4a3069,#261a36 45%,#181222 85%);padding:36px}
+.paper{width:min(650px,90%);padding:30px;border-radius:20px;background:linear-gradient(145deg,#eee8fa,#cfc2e6);color:#30233f;box-shadow:0 25px 55px #08040e66}.paper small{color:#665376;text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:10px}.paper h3{font-size:26px;letter-spacing:-.045em;margin:12px 0}.paper p{line-height:1.6;font-size:16px;max-width:510px}.selection{background:#bda4ef;border-radius:3px;padding:0 2px}
+.panel{position:absolute;right:max(6%,calc((100% - 780px)/2));bottom:22px;width:min(265px,70%);border:1px solid #cdb4ff55;border-radius:20px;background:linear-gradient(145deg,#352743f5,#191322fa);box-shadow:0 18px 42px #0c071b66,inset 0 1px #ffffff20;padding:15px;color:#f4eeff}.panel-head{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}.panel-head img{width:22px;height:22px}.panel-line{border-top:1px solid var(--line);margin:10px 0}.panel-content{font-size:14px;line-height:1.5;color:#ddd0ee}.track{height:4px;border-radius:8px;background:#ffffff25;margin-top:12px}.track i{display:block;width:43%;height:100%;border-radius:inherit;background:#bb9bff}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{padding:26px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(150deg,#241a31,#17121f)}.feature b{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;color:#e3d3ff;background:#493363;margin-bottom:26px;font-size:20px}.feature h3{font-size:23px;letter-spacing:-.04em;margin-bottom:10px}.feature p{font-size:15px}
+.end{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+@media(max-width:800px){.wrap{width:calc(100% - 36px)}.nav{height:66px}.nav-links{gap:14px}.nav-links .nav-section{display:none}.hero-grid{grid-template-columns:1fr;padding:50px 0 20px;gap:0;min-height:0}.hero-copy{max-width:600px}.art{width:min(460px,100%);margin:auto}.section{padding:60px 0}.features{grid-template-columns:1fr}.stage{padding:20px 12px 110px;min-height:320px}.paper{width:95%;padding:20px}.panel{right:18px;bottom:18px}.end{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<section class="hero">
+<header class="wrap nav">
+<a class="brand" href="#top"><img src="./mausu-cursor.svg" alt="">Mausu</a>
+<nav class="nav-links" aria-label="Main navigation"><a class="nav-section" href="#experience">Experience</a><a class="nav-section" href="#features">Features</a><a class="cta" href="https://github.com/Luckoverdrive/Mausu/releases/latest/download/Mausu-latest-x64-setup.exe">Get Beta <span aria-hidden="true">↗</span></a></nav>
+</header>
+<div class="wrap hero-grid" id="top">
+<div class="hero-copy">
+<div class="eyebrow">Mausu · Windows beta</div>
+<h1>A closer look<br>at <span>words.</span></h1>
+<p>Translate, listen and capture screen text from a quiet companion that appears where you need it.</p>
+<div class="actions"><a class="cta" href="https://github.com/Luckoverdrive/Mausu/releases/latest/download/Mausu-latest-x64-setup.exe">Download for Windows <span aria-hidden="true">↗</span></a><a class="text-link" href="#experience">Explore the experience ↓</a></div>
+<div class="note">Windows 10 / 11 · 64-bit · Free beta</div>
+</div>
+<div class="art" aria-label="Purple glass Mausu cursor" role="img"><div class="halo"></div><div class="ring r2"></div><div class="ring"></div><div class="glass-disc"></div><div class="ring r3"></div><img class="hero-mark" src="./mausu-cursor.svg" alt=""><span class="art-caption">Mausu glass cursor</span></div>
+</div>
+</section>
+<main>
+<section class="showcase section" id="experience"><div class="wrap">
+<div class="section-head"><div class="eyebrow">The experience</div><h2>Words, within reach.</h2><p>Highlight a passage and choose what to do next. Explore the three ways Mausu can help.</p></div>
+<div class="tabs" role="tablist" aria-label="Experience preview">
+<button role="tab" aria-selected="true" data-mode="translate">Translate</button><button role="tab" aria-selected="false" data-mode="listen">Listen</button><button role="tab" aria-selected="false" data-mode="capture">Screen text</button>
+</div>
+<div class="stage" role="tabpanel" aria-live="polite">
+<article class="paper"><small>Reading preview</small><h3>Keep your place.</h3><p>Sometimes a phrase deserves a closer look. <span class="selection">Select the words right where you find them</span> and keep reading.</p></article>
+<div class="panel"><div class="panel-head"><img src="./mausu-cursor.svg" alt="">Mausu</div><div class="panel-line"></div><div class="panel-content" id="preview-content">Translate · to English</div><div class="track" id="preview-track" hidden><i></i></div></div>
+</div>
+</div></section>
+<section class="section wrap" id="features"><div class="section-head"><div class="eyebrow">Designed for your desktop</div><h2>Made for the way you read.</h2></div>
+<div class="features">
+<article class="feature"><b aria-hidden="true">文</b><h3>Translate in place</h3><p>Choose a language from the selection menu and read the result in a compact panel.</p></article>
+<article class="feature"><b aria-hidden="true">♫</b><h3>Listen as you go</h3><p>Play, pause and seek through narration. Keep working while your audio continues.</p></article>
+<article class="feature"><b aria-hidden="true">⌗</b><h3>Capture screen text</h3><p>Draw a rectangle around visible words to bring them into the Mausu workflow.</p></article>
+</div></section>
+</main>
+<footer class="wrap end"><strong>Mausu · Private beta</strong><span>Made for Windows</span><a href="#top">Back to top ↑</a></footer>
+<script>
+const descriptions={translate:'Translate · to English',listen:'Original · English · 1.0×',capture:'Capture text from screen'};
+const art=document.querySelector('.art');
+if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+  art.addEventListener('pointermove',event=>{
+    const box=art.getBoundingClientRect();
+    art.style.setProperty('--tilt-x',`${(0.5-(event.clientY-box.top)/box.height)*12}deg`);
+    art.style.setProperty('--tilt-y',`${((event.clientX-box.left)/box.width-0.5)*12}deg`);
+  });
+  art.addEventListener('pointerleave',()=>{art.style.removeProperty('--tilt-x');art.style.removeProperty('--tilt-y')});
+}
+document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('[data-mode]').forEach(item=>item.setAttribute('aria-selected',String(item===button)));
+  document.getElementById('preview-content').textContent=descriptions[button.dataset.mode];
+  document.getElementById('preview-track').hidden=button.dataset.mode!=='listen';
+}));
+</script>
+</body>
+</html>
